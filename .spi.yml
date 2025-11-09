@@ -4,6 +4,7 @@ builder:
     - documentation_targets: 
       - ImperialCore
       - ImperialAuth0
+      - ImperialAuthentik
       - ImperialDeviantArt
       - ImperialDiscord
       - ImperialDropbox

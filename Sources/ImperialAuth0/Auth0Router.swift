@@ -21,17 +21,17 @@ struct Auth0Router: FederatedServiceRouter {
         let auth = try Auth0Auth()
         self.tokens = auth
         self.baseURL = "https://\(auth.domain)"
-        self.accessTokenURL = baseURL.finished(with: "/") + "oauth/token"
+        self.accessTokenURL = baseURL.finished(with: "/") + "application/o/token"
         self.callbackURL = callback
         self.callbackCompletion = completion
         self.scope = scope
     }
 
     func authURL(_ request: Request) throws -> String {
-        let path = "authorize"
+        let path = "application/o/authorize"
 
         var params = [
-            "response_type=code",
+            "grant_type=authori",
             "client_id=\(self.tokens.clientID)",
             "redirect_uri=\(self.callbackURL)",
         ]
